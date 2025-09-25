@@ -15,7 +15,7 @@ const approvalChainRoutes = require("./ApprovalChainRoutes.js");
 
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "https://workflow-frontend-wj3u.vercel.app/",
     credentials: true,
   })
 );
