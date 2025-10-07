@@ -7,7 +7,7 @@ app.use(express.json());
 const { DB_USER, DB_PASSWORD } = process.env;
 const dbUrl = `mongodb+srv://${DB_USER}:${DB_PASSWORD}@cluster0.gkooz8p.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0`
 const cors = require("cors");
-const { verifyingSignUpInputs, createUserHandler, verifyLoginDetails, verifyingLoginInputs } = require("./UserController.js")
+const { verifyingSignUpInputs, createUserHandler, verifyLoginDetails, verifyingLoginInputs, requestByWhichUser } = require("./UserController.js")
 
 const requestRoutes = require("./RequestRoutes.js");
 const approvalChainRoutes = require("./ApprovalChainRoutes.js");
@@ -15,7 +15,7 @@ const approvalChainRoutes = require("./ApprovalChainRoutes.js");
 
 app.use(
   cors({
-    origin: "https://workflow-frontend-wj3u.vercel.app",
+    origin: "http://localhost:5173",
     credentials: true,
   })
 );
@@ -28,10 +28,12 @@ mongoose.connect(dbUrl).then(() => {
 
 app.post("/signup", verifyingSignUpInputs, createUserHandler);
 app.post("/login", verifyingLoginInputs, verifyLoginDetails);
+app.get("/request/user/:id", requestByWhichUser);
 
 app.use("/requests", requestRoutes);
 
 app.use("/approval-chains", approvalChainRoutes);
+
 
 
 app.use(function(req, res) {

@@ -1,5 +1,4 @@
 
-
 const RequestsModel = require("./RequestsModel");
 const ApprovalChainStepModel = require("./ApprovalChainStepModel");
 
@@ -9,6 +8,32 @@ const getDeptHeadPendingRequests = async (req, res) => {
     const requests = await RequestsModel.find({
       status: "Pending",
       currentStep: 2, // 👈 step 1 is for Manager
+    });
+
+    res.status(200).json({ status: "success", results: requests.length, requests });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+};
+
+const getDeptHeadRejectedRequests = async (req, res) => {
+  try {
+    const requests = await RequestsModel.find({
+      status: "Rejected",
+      currentStep: 2, // 👈 step 1 is for Manager
+    });
+
+    res.status(200).json({ status: "success", results: requests.length, requests });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+};
+
+const getDeptHeadApprovedRequests = async (req, res) => {
+  try {
+    const requests = await RequestsModel.find({
+      status: { $in: ["Pending", "Approved"] },
+      currentStep: { $gt: 2 }, // 👈 step > 1 means Manager has approved
     });
 
     res.status(200).json({ status: "success", results: requests.length, requests });
@@ -41,5 +66,5 @@ const deptHeadApproveOrReject = async (req, res) => {
   }
 };
 
-module.exports = { getDeptHeadPendingRequests, deptHeadApproveOrReject };
+module.exports = { getDeptHeadPendingRequests, getDeptHeadRejectedRequests, getDeptHeadApprovedRequests, deptHeadApproveOrReject };
 

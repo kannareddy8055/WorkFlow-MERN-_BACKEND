@@ -14,6 +14,32 @@ const getDirectorPendingRequests = async (req, res) => {
   }
 };
 
+const getDirectorRejectedRequests = async (req, res) => {
+  try {
+    const requests = await RequestsModel.find({
+      status: "Rejected",
+      currentStep: 3, 
+    });
+
+    res.status(200).json({ status: "success", results: requests.length, requests });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+};
+
+const getDirectorApprovedRequests = async (req, res) => {
+  try {
+    const requests = await RequestsModel.find({
+      status: "Approved",
+      currentStep: 3 , // 👈 step > 1 means Manager has approved
+    });
+
+    res.status(200).json({ status: "success", results: requests.length, requests });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+};
+
 // DeptHead approves or rejects
 const directorApproveOrReject = async (req, res) => {
   try {
@@ -38,4 +64,4 @@ const directorApproveOrReject = async (req, res) => {
   }
 };
 
-module.exports = { getDirectorPendingRequests, directorApproveOrReject };
+module.exports = { getDirectorPendingRequests, getDirectorRejectedRequests, getDirectorApprovedRequests, directorApproveOrReject };

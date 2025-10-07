@@ -99,6 +99,25 @@ const verifyLoginDetails = async (req, res) => {
         })
         
     }
-}
+};
 
-module.exports = { verifyingSignUpInputs, createUserHandler, verifyLoginDetails, verifyingLoginInputs };
+const requestByWhichUser = async (req, res) => {
+  try {
+    const user = await UserModel.findById(req.params.id);
+    if (!user){
+         res.status(404).json({
+             status: "fail",
+              message: "User for this request not found"
+         });
+    } else{
+        res.status(200).json({
+          status: "success",
+          user,
+        });
+    }
+  } catch (err) {
+    res.status(401).json({ status: "error", message: err.message });
+  }
+};
+
+module.exports = { verifyingSignUpInputs, createUserHandler, verifyLoginDetails, verifyingLoginInputs, requestByWhichUser};

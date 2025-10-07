@@ -1,8 +1,8 @@
 const express = require("express");
 const { createRequest, getMyRequests, getRequestById } = require("./RequestController");
-const { getManagerPendingRequests, managerApproveOrReject } = require("./ManagerController");
-const { getDeptHeadPendingRequests, deptHeadApproveOrReject } = require("./DeptHeadController");
-const { getDirectorPendingRequests, directorApproveOrReject } = require("./DirectorController");
+const { getManagerPendingRequests, getManagerRejectedRequests, getManagerApprovedRequests, managerApproveOrReject } = require("./ManagerController");
+const { getDeptHeadPendingRequests, getDeptHeadRejectedRequests, getDeptHeadApprovedRequests, deptHeadApproveOrReject } = require("./DeptHeadController");
+const { getDirectorPendingRequests, getDirectorRejectedRequests, getDirectorApprovedRequests, directorApproveOrReject } = require("./DirectorController");
 // const { authenticateUser, authorizeRoles } = require("./authMiddleware");
 const router = express.Router();
 
@@ -12,14 +12,20 @@ router.get("/my", getMyRequests);
 router.get("/:id", getRequestById);
 
 // Manager
+router.get("/manager/approved", getManagerApprovedRequests);
+router.get("/manager/rejected", getManagerRejectedRequests);
 router.get("/manager/pending", getManagerPendingRequests);
 router.post("/manager/:id/action",  managerApproveOrReject);
 
 // DeptHead
+router.get("/depthead/approved", getDeptHeadApprovedRequests);
+router.get("/depthead/rejected", getDeptHeadRejectedRequests);
 router.get("/depthead/pending", getDeptHeadPendingRequests);
 router.post("/depthead/:id/action", deptHeadApproveOrReject);
 
 // Director
+router.get("/director/approved", getDirectorApprovedRequests);
+router.get("/director/rejected", getDirectorRejectedRequests);
 router.get("/director/pending", getDirectorPendingRequests);
 router.post("/director/:id/action",  directorApproveOrReject);
 

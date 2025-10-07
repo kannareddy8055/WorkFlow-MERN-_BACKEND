@@ -15,6 +15,32 @@ const getManagerPendingRequests = async (req, res) => {
   }
 };
 
+const getManagerRejectedRequests = async (req, res) => {
+  try {
+    const requests = await RequestsModel.find({
+      status: "Rejected",
+      currentStep: 1, // 👈 step 1 is for Manager
+    });
+
+    res.status(200).json({ status: "success", results: requests.length, requests });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+};
+
+const getManagerApprovedRequests = async (req, res) => {
+  try {
+    const requests = await RequestsModel.find({
+      status: { $in: ["Pending", "Approved"] },
+      currentStep: { $gt: 1 }, // 👈 step > 1 means Manager has approved
+    });
+
+    res.status(200).json({ status: "success", results: requests.length, requests });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+};
+
 // Manager approves or rejects
 const managerApproveOrReject = async (req, res) => {
   try {
@@ -41,4 +67,4 @@ const managerApproveOrReject = async (req, res) => {
   }
 };
 
-module.exports = { getManagerPendingRequests, managerApproveOrReject };
+module.exports = { getManagerPendingRequests, getManagerRejectedRequests, getManagerApprovedRequests, managerApproveOrReject };
