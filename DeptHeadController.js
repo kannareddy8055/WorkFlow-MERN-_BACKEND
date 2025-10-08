@@ -32,8 +32,10 @@ const getDeptHeadRejectedRequests = async (req, res) => {
 const getDeptHeadApprovedRequests = async (req, res) => {
   try {
     const requests = await RequestsModel.find({
-      status: { $in: ["Pending", "Approved"] },
-      currentStep: { $gt: 2 }, // 👈 step > 1 means Manager has approved
+       $or: [
+    { status: "Pending", currentStep: { $gt: 2 } },
+    { status: "Approved", currentStep: { $gte: 2 } }
+  ]// 👈 step > 1 means Manager has approved
     });
 
     res.status(200).json({ status: "success", results: requests.length, requests });
@@ -57,9 +59,14 @@ const deptHeadApproveOrReject = async (req, res) => {
     }
 
     // ✅ If approved, move to DeptHead (step 2), keep status pending
+
+    if (request.currentStep === 2 && request.setCurrentStep === request.currentStep) {
+      request.status = "Approved"
+      await request.save();
+      return res.status(200).json({ status: "success", message: "Approved by Dept Head", request });
+    } 
     request.currentStep = 3;
     await request.save();
-
     res.status(200).json({ status: "success", message: "Forwarded to Director", request });
   } catch (err) {
     res.status(500).json({ status: "error", message: err.message });

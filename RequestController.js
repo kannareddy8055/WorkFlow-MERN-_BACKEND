@@ -31,7 +31,7 @@ const createRequest = async (req, res) => {
       amount: amount || details.amount || 0,
       chainId: chain._id,
       status: "Pending",     // 👈 Always pending until last approver
-      currentStep: 1,        // 👈 Start from first approver
+      currentStep: 0,        // 👈 Start from first approver
     });
 
     res.status(201).json({

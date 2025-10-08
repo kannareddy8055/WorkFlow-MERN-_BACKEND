@@ -40,8 +40,12 @@ comments:[{
 },
   currentStep: { 
     type: Number, 
-    default: 1 
-}, // starts from step 1
+    default: 0
+},
+  setCurrentStep: {
+    type: Number,  
+    default: 3
+}, 
 }, { timestamps: true });
 
 const RequestsModel = mongoose.model('Request', RequestSchema);

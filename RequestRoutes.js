@@ -3,6 +3,7 @@ const { createRequest, getMyRequests, getRequestById } = require("./RequestContr
 const { getManagerPendingRequests, getManagerRejectedRequests, getManagerApprovedRequests, managerApproveOrReject } = require("./ManagerController");
 const { getDeptHeadPendingRequests, getDeptHeadRejectedRequests, getDeptHeadApprovedRequests, deptHeadApproveOrReject } = require("./DeptHeadController");
 const { getDirectorPendingRequests, getDirectorRejectedRequests, getDirectorApprovedRequests, directorApproveOrReject } = require("./DirectorController");
+const { getAdminPendingRequests, getAdminRejectedRequests, getAdminApprovedRequests, adminApproveOrReject, setAdminCurrentStep } = require("./AdminController");
 // const { authenticateUser, authorizeRoles } = require("./authMiddleware");
 const router = express.Router();
 
@@ -28,6 +29,15 @@ router.get("/director/approved", getDirectorApprovedRequests);
 router.get("/director/rejected", getDirectorRejectedRequests);
 router.get("/director/pending", getDirectorPendingRequests);
 router.post("/director/:id/action",  directorApproveOrReject);
+
+
+router.get("/admin/approved", getAdminApprovedRequests);
+router.get("/admin/rejected", getAdminRejectedRequests);
+router.get("/admin/pending", getAdminPendingRequests);
+router.post("/admin/:id/action",  adminApproveOrReject);
+router.post("/admin/:id/set-step", setAdminCurrentStep);
+
+
 
 module.exports = router;
 
