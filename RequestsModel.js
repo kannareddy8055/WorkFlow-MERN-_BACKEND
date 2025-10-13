@@ -46,7 +46,19 @@ comments:[{
     type: Number,  
     default: 3
 }, 
-}, { timestamps: true });
+  managerApproval: {
+    type: Boolean,
+    default: false
+},
+  deptHeadApproval: {
+    type: Boolean,
+    default: false
+},
+  directorApproval: {
+    type: Boolean,
+    default: false
+}
+  }, { timestamps: true });
 
 const RequestsModel = mongoose.model('Request', RequestSchema);
 module.exports = RequestsModel;

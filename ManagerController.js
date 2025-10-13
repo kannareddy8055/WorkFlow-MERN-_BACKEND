@@ -6,7 +6,8 @@ const getManagerPendingRequests = async (req, res) => {
   try {
     const requests = await RequestsModel.find({
       status: "Pending",
-      currentStep: 1, // 👈 step 1 is for Manager
+      currentStep: 1,
+      managerApproval: true // 👈 step 1 is for Manager
     });
 
     res.status(200).json({ status: "success", results: requests.length, requests });
@@ -32,8 +33,8 @@ const getManagerApprovedRequests = async (req, res) => {
   try {
     const requests = await RequestsModel.find({
        $or: [
-    { status: "Pending", currentStep: { $gt: 1 } },
-    { status: "Approved", currentStep: { $gte: 1 } }
+    { status: "Pending", currentStep: { $gt: 1 }, managerApproval: true },
+    { status: "Approved", currentStep: { $gte: 1 }, managerApproval: true }
   ]// 👈 step > 1 means Manager has approved
     });
 
@@ -76,4 +77,22 @@ const managerApproveOrReject = async (req, res) => {
   }
 };
 
-module.exports = { getManagerPendingRequests, getManagerRejectedRequests, getManagerApprovedRequests, managerApproveOrReject };
+const updateManagerApproval = async (req, res) => {
+  try {
+    const request = await RequestsModel.find(managerApproval = false);
+    if (!request) return res.status(404).json({ status: "fail", message: "Request not found" });
+
+    // ✅ If approved, move to DeptHead (step 2), keep status pending
+    request.map( async (req) => {
+      req.currentStep = 2;
+      await req.save();
+    }); 
+
+
+    res.status(200).json({ status: "success", message: "Forwarded to DeptHead", request });
+  } catch (err) {
+    res.status(500).json({ status: "error", message: err.message });
+  }
+}
+
+module.exports = { getManagerPendingRequests, getManagerRejectedRequests, getManagerApprovedRequests, managerApproveOrReject, updateManagerApproval };
