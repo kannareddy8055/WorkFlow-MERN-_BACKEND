@@ -99,4 +99,3 @@ const updateDeptHeadApproval = async (req, res) => {
 }
 
 module.exports = { getDeptHeadPendingRequests, getDeptHeadRejectedRequests, getDeptHeadApprovedRequests, deptHeadApproveOrReject, updateDeptHeadApproval };
-
