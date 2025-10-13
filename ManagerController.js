@@ -66,10 +66,25 @@ const managerApproveOrReject = async (req, res) => {
       await request.save();
       return res.status(200).json({ status: "success", message: "Approved by Manager", request });
     } 
+    
+    if (request.deptHeadApproval === true) {
       request.currentStep = 2;
-        await request.save();
-       
-
+    } 
+    else if (request.deptHeadApproval === false && request.directorApproval === false) {
+      request.currentStep = 3;
+      request.status = "Approved";
+    }
+    else if (request.deptHeadApproval === false && request.directorApproval === true) {
+      request.currentStep = 3;
+    } 
+    else if (request.directorApproval === true) {
+      request.currentStep = 3;
+    }
+    else if (request.directorApproval === false) {
+      request.currentStep = 3;
+      request.status = "Approved";
+    }
+    await request.save();
 
     res.status(200).json({ status: "success", message: "Forwarded to DeptHead", request });
   } catch (err) {

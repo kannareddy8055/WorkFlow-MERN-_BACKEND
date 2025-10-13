@@ -61,10 +61,8 @@ const adminApproveOrReject = async (req, res) => {
 
     // ✅ If approved, move to DeptHead (step 2), keep status pending
     
-    request.currentStep = 1;
-
-
-    await request.save();
+    
+    
 
     res.status(200).json({ status: "success", message: "Forwarded to DeptHead", request });
   } catch (err) {
@@ -111,6 +109,17 @@ const setAdminCurrentStep = async (req, res) => {
       request.deptHeadApproval = true;
       request.directorApproval = true;
     }
+
+   if (request.managerApproval === true) {
+      request.currentStep = 1;
+    }
+    else if (request.deptHeadApproval === true) {
+      request.currentStep = 2;
+    }
+    else if (request.directorApproval === true) {
+      request.currentStep = 3;
+    }
+    
 
     await request.save();
     res.status(200).json({ status: "success", message: "Step updated", request });

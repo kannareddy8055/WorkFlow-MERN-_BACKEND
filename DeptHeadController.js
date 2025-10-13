@@ -66,6 +66,12 @@ const deptHeadApproveOrReject = async (req, res) => {
       await request.save();
       return res.status(200).json({ status: "success", message: "Approved by Dept Head", request });
     } 
+    if (request.directorApproval === true) {
+      request.currentStep = 3;
+    } else if (request.directorApproval === false) {
+      request.currentStep = 3;
+      request.status = "Approved";
+    }
     request.currentStep = 3;
     await request.save();
     res.status(200).json({ status: "success", message: "Forwarded to Director", request });

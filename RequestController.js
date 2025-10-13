@@ -1,4 +1,3 @@
-
 const RequestsModel = require("./RequestsModel");
 const ApprovalChainModel = require("./ApprovalChainModel");
 const ApprovalChainStepModel = require("./ApprovalChainStepModel");
@@ -7,7 +6,7 @@ const ApprovalChainStepModel = require("./ApprovalChainStepModel");
  */
 const createRequest = async (req, res) => {
   try {
-    const user = req.user || req.body.requestorId;
+    const user = req.user || {id: req.body.requestorId, userRole: req.body.userRole};
     if (!user) {
       return res.status(401).json({ status: "fail", message: "User not authenticated" });
     }
@@ -27,11 +26,12 @@ const createRequest = async (req, res) => {
       title: title || details.title || "Untitled Request",
       type: finalType.replace("_REQUEST", "").toUpperCase(),
       description: description || details.description || "",
-      createdBy: req.user ? req.user.id : user,
+      createdBy: req.user ? req.user.id : user.id,
       amount: amount || details.amount || 0,
       chainId: chain._id,
       status: "Pending",     // 👈 Always pending until last approver
-      currentStep: 0,        // 👈 Start from first approver
+      currentStep: 0,  
+      role: user.userRole,      // 👈 Start from first approver
     });
 
     res.status(201).json({
@@ -57,7 +57,7 @@ const getMyRequests = async (req, res) => {
     if (!userId) {
       return res.status(400).json({ status: "fail", message: "User ID is required" });
     }
-
+    
     const requests = await RequestsModel.find({ createdBy: userId })
       .populate("chainId")
       .sort({ createdAt: -1 });

@@ -44,7 +44,7 @@ comments:[{
 },
   setCurrentStep: {
     type: Number,  
-    default: 3
+    default: 0
 }, 
   managerApproval: {
     type: Boolean,
@@ -57,7 +57,12 @@ comments:[{
   directorApproval: {
     type: Boolean,
     default: false
+},
+  role: {
+    type: String,
+    required: true,
 }
+  
   }, { timestamps: true });
 
 const RequestsModel = mongoose.model('Request', RequestSchema);
