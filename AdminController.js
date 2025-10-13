@@ -60,11 +60,8 @@ const adminApproveOrReject = async (req, res) => {
     }
 
     // ✅ If approved, move to DeptHead (step 2), keep status pending
-    if (request.currentStep === 0 && request.setCurrentStep !== 0) {
-      request.status = "Approved"
-    } else if (request.setCurrentStep > request.currentStep) {
-        request.currentStep = 1;
-    }
+    
+    request.currentStep = 1;
 
 
     await request.save();
@@ -85,32 +82,32 @@ const setAdminCurrentStep = async (req, res) => {
     request.setCurrentStep = setCurrentStep;
     
 
-    if (setCurrentStep === 1 && request.currentStep === 0) {
+    if (request.setCurrentStep === 1 && request.currentStep === 0) {
       request.managerApproval = true;
    
-    } else if (setCurrentStep === 2 && request.currentStep === 0) {
+    } else if (request.setCurrentStep === 2 && request.currentStep === 0) {
       request.managerApproval = true; 
     
       request.deptHeadApproval = true;
       
-    } else if (setCurrentStep === 3 && request.currentStep === 0) {
+    } else if (request.setCurrentStep === 3 && request.currentStep === 0) {
       request.managerApproval = true;
      
       request.deptHeadApproval = true;
     
       request.directorApproval = true;
       
-    } else if (setCurrentStep === 4 && request.currentStep === 1) {
+    } else if (request.setCurrentStep === 4 && request.currentStep === 0) {
       request.deptHeadApproval = true;
       
-    } else if (setCurrentStep === 5 && request.currentStep === 1) {
+    } else if (request.setCurrentStep === 5 && request.currentStep === 0) {
       request.directorApproval = true;
      
-    } else if (setCurrentStep === 6 && request.currentStep === 1) {
+    } else if (request.setCurrentStep === 6 && request.currentStep === 0) {
       request.managerApproval = true;
       
       request.directorApproval = true;
-    } else if (setCurrentStep === 7 && request.currentStep === 1) {
+    } else if (request.setCurrentStep === 7 && request.currentStep === 0) {
       request.deptHeadApproval = true;
       request.directorApproval = true;
     }
