@@ -29,10 +29,10 @@ amount: {
     ref: 'ApprovalChain', 
     required: true 
 },
-comments:[{
-    type: String,
-    default: "",  
-}],
+comments:{
+  type: Array,
+  default: ["", "", ""]
+},
   status: { 
     type: String, 
     enum: ['Pending', 'Approved', 'Rejected'], 

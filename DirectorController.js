@@ -33,7 +33,7 @@ const getDirectorApprovedRequests = async (req, res) => {
     const requests = await RequestsModel.find({
       status: "Approved",
       currentStep: 3 ,
-      deptHeadApproval: true // 👈 step > 1 means Manager has approved
+      directorApproval: true // 👈 step > 1 means Manager has approved
     });
 
     res.status(200).json({ status: "success", results: requests.length, requests });
@@ -49,7 +49,7 @@ const directorApproveOrReject = async (req, res) => {
 
     const request = await RequestsModel.findById(req.params.id);
     if (!request) return res.status(404).json({ status: "fail", message: "Request not found" });
-    request.comments.push(comments);
+    request.comments[2] = comments;
     if (action === "Rejected") {
       request.status = "Rejected";
       await request.save();

@@ -52,7 +52,7 @@ const deptHeadApproveOrReject = async (req, res) => {
 
     const request = await RequestsModel.findById(req.params.id);
     if (!request) return res.status(404).json({ status: "fail", message: "Request not found" });
-    request.comments.push(comments);
+    request.comments[1] = comments;
     if (action === "Rejected") {
       request.status = "Rejected";
       await request.save();
@@ -63,6 +63,7 @@ const deptHeadApproveOrReject = async (req, res) => {
 
     if (request.currentStep === 2 && request.setCurrentStep === request.currentStep) {
       request.status = "Approved"
+      request.currentStep = 3;
       await request.save();
       return res.status(200).json({ status: "success", message: "Approved by Dept Head", request });
     } 
